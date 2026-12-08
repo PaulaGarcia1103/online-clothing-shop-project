@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Clothing Shop</title>
+    <style>
+        body {font-family: Arial; max-width:800px; margin:30px auto; padding:20px;}
+        .product {border:1px solid #ddd; padding:15px; margin:10px 0; border-radius:8px;}
+        .summary {background:#f0f8ff; padding:20px; margin-top:20px; border-radius:8px;}
+        button {background:#2b78e4; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;}
+    </style>
+</head>
+<body>
+    <h1>?? Online Clothing Store</h1>
+
+    <div class="product">
+        <h3>Basic White T-Shirt</h3>
+        <p>Price: ?250 | Available: 50</p>
+        <input type="number" id="tshirt" min="0" max="50" value="0">
+    </div>
+
+    <div class="product">
+        <h3>Denim Jeans</h3>
+        <p>Price: ?750 | Available: 30</p>
+        <input type="number" id="jeans" min="0" max="30" value="0">
+    </div>
+
+    <div class="product">
+        <h3>Hoodie Jacket</h3>
+        <p>Price: ?450 | Available: 25</p>
+        <input type="number" id="hoodie" min="0" max="25" value="0">
+    </div>
+
+    <br>
+    <button onclick="sendOrder()">? SUBMIT ORDER</button>
+
+    <div class="summary">
+        <h3>?? ORDER SUMMARY</h3>
+        <p id="result"></p>
+    </div>
+
+<script>
+function sendOrder(){
+    const orderData = {
+        tshirt_qty: parseInt(document.getElementById("tshirt").value),
+        jeans_qty: parseInt(document.getElementById("jeans").value),
+        hoodie_qty: parseInt(document.getElementById("hoodie").value)
+    };
+
+    document.getElementById("result").innerHTML = "Order Sent!";
+}
+</script>
+</body>
+</html>
